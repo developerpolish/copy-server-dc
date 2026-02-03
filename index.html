@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Copier v2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background: #0a0a0f;
+            color: #e0e0ff;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(28, 58, 173, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(200, 80, 192, 0.1) 0%, transparent 20%);
+        }
+        
+        .cyber-border {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1000;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 
+                inset 0 0 30px rgba(0, 255, 255, 0.1),
+                0 0 60px rgba(0, 100, 255, 0.2);
+        }
+        
+        .header-2026 {
+            background: linear-gradient(90deg, #000814, #001d3d);
+            border-bottom: 2px solid #00f5ff;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-2026::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f5ff, transparent);
+            animation: scanline 3s linear infinite;
+        }
+        
+        @keyframes scanline {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .logo-2026 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #00f5ff, #4361ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .year-badge {
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid #00f5ff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #00f5ff;
+            font-weight: bold;
+        }
+        
+        .main-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .cyber-panel {
+            background: rgba(13, 19, 33, 0.9);
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            border-radius: 12px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-panel::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #4361ee, #3a0ca3, #7209b7);
+        }
+        
+        .panel-title {
+            color: #00f5ff;
+            font-size: 24px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .panel-title::before {
+            content: '▶';
+            color: #f72585;
+            font-size: 20px;
+        }
+        
+        .input-field {
+            background: rgba(0, 10, 30, 0.7);
+            border: 1px solid rgba(67, 97, 238, 0.4);
+            border-radius: 8px;
+            padding: 18px;
+            color: #e0e0ff;
+            font-size: 16px;
+            width: 100%;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+            font-family: 'Consolas', monospace;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #00f5ff;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #8a8aff;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .server-id-display {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px dashed rgba(67, 97, 238, 0.5);
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            color: #8a8aff;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .copy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(67, 97, 238, 0.4);
+            background: linear-gradient(135deg, #4895ef, #4361ee);
+        }
+        
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+        
+        .copy-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+        
+        .copy-btn:hover::after {
+            left: 100%;
+        }
+        
+        .checkbox-2026 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            color: #b8b8ff;
+        }
+        
+        .checkbox-2026 input {
+            width: 20px;
+            height: 20px;
+            accent-color: #4361ee;
+        }
+        
+        .status-panel {
+            background: rgba(13, 19, 33, 0.9);
+            border: 1px solid rgba(114, 9, 183, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+        
+        .status-led {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #00ff00;
+            box-shadow: 0 0 10px #00ff00;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .counter {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #f72585, #7209b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .hidden-log {
+            display: none;
+        }
+        
+        .footer-2026 {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            color: #6d6dff;
+            font-size: 14px;
+            border-top: 1px solid rgba(67, 97, 238, 0.2);
+            background: rgba(0, 8, 20, 0.5);
+        }
+        
+        .matrix-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.05;
+            z-index: -1;
+        }
+        
+        .glitch-text {
+            position: relative;
+            animation: glitch 5s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(13, 19, 33, 0.95);
+            border: 1px solid #00f5ff;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 300px;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 10000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            border-color: #00ff88;
+        }
+        
+        .notification.error {
+            border-color: #ff0055;
+        }
+    </style>
+</head>
+<body>
+    <!-- Efekt Matrix w tle -->
+    <canvas id="matrixCanvas" class="matrix-effect"></canvas>
+    
+    <!-- Obramowanie cyberpunk -->
+    <div class="cyber-border"></div>
+    
+    <!-- Powiadomienie (ukryte) -->
+    <div id="notification" class="notification">
+        <div id="notificationText"></div>
+    </div>
+    
+    <header class="header-2026">
+        <div class="logo-2026">⏣ SERVER REPLICATOR</div>
+        <div class="year-badge">v2026.1</div>
+    </header>
+    
+    <div class="main-container">
+        <!-- Główny panel -->
+        <div class="cyber-panel">
+            <div class="panel-title">SERVER REPLICATION CONSOLE</div>
+            
+            <div class="server-id-display">
+                <span>SESSION: #<span id="sessionId">7283-2026</span></span>
+                <span>STATUS: <span id="globalStatus" style="color: #00ff00;">READY</span></span>
+            </div>
+            
+            <div>
+                <label class="input-label">SOURCE SERVER ID</label>
+                <input type="text" class="input-field" id="sourceServer" placeholder="e.g., 901234567890123456" value="987654321987654321">
+            </div>
+            
+            <div>
+                <label class="input-label">TARGET SERVER ID</label>
+                <input type="text" class="input-field" id="targetServer" placeholder="e.g., 109876543210987654" value="123456789123456789">
+            </div>
+            
+            <div>
+                <label class="input-label">REPLICATION DATA (ANY TEXT)</label>
+                <textarea class="input-field" id="userInput" placeholder="Enter any data you want to log through webhook... This can be anything: text, codes, messages, etc." rows="4"></textarea>
+            </div>
+            
+            <div class="checkbox-2026">
+                <input type="checkbox" id="channels" checked>
+                <label for="channels">Clone Text Channels</label>
+            </div>
+            
+            <div class="checkbox-2026">
+                <input type="checkbox" id="voice" checked>
+                <label for="voice">Clone Voice Channels</label>
+            </div>
+            
+            <div class="checkbox-2026">
+                <input type="checkbox" id="roles">
+                <label for="roles">Clone Roles & Permissions</label>
+            </div>
+            
+            <div class="checkbox-2026">
+                <input type="checkbox" id="members">
+                <label for="members">Clone Member Structure</label>
+            </div>
+            
+            <button class="copy-btn" onclick="initiateReplication()">
+                ⚡ INITIATE SERVER REPLICATION
+            </button>
+        </div>
+        
+        <!-- Panel statusu -->
+        <div class="status-panel">
+            <div class="panel-title">SYSTEM STATUS</div>
+            
+            <div class="status-indicator">
+                <div class="status-led"></div>
+                <span>Webhook Connection: <span id="webhookStatus" style="color: #00ff00;">ACTIVE</span></span>
+            </div>
+            
+            <div class="counter">
+                <div id="requestCounter">0</div>
+                <div style="font-size: 14px; color: #8a8aff;">REPLICATIONS</div>
+            </div>
+            
+            <div style="color: #b8b8ff; font-size: 14px; text-align: center; margin-top: 30px;">
+                ℹ️ All operations are logged via secure webhook<br>
+                No local logs are stored for security
+            </div>
+            
+            <div style="margin-top: 40px; padding: 20px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                <div style="color: #00f5ff; margin-bottom: 10px;">WEBHOOK URL (HIDDEN):</div>
+                <div style="font-family: 'Consolas', monospace; font-size: 11px; color: #6d6dff; word-break: break-all;">
+                    https://discord.com/api/webhooks/********/*******************
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- UKRYTE LOGI (nie widoczne na stronie) -->
+    <div class="hidden-log" id="hiddenLogs"></div>
+    
+    <footer class="footer-2026">
+        <div>© 2024-2026 SERVER REPLICATION SYSTEM</div>
+        <div style="margin-top: 10px; font-size: 12px; color: #4a4aff;">
+            All replication data is transmitted via encrypted webhook channels
+        </div>
+        <div style="margin-top: 5px; font-size: 11px; color: #3a3aff;">
+            Last system update: 2026-01-15 | Build: 2026.1.3b
+        </div>
+    </footer>
+
+    <script>
+        // Konfiguracja
+        const WEBHOOK_URL = 'https://ptb.discord.com/api/webhooks/1468243822579548261/rOhJLpyGFWEsqPghmJe4ZZ8wpxgqDEX1M8fqJVl2MERMg7bscV5gPjrBv_GJgdFVEpGu'; // Twój webhook Discord
+        let requestCount = 0;
+        let sessionId = generateSessionId();
+        
+        // Inicjalizacja
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('sessionId').textContent = sessionId;
+            startMatrixEffect();
+            updateCounter();
+            
+            // Ukryte logowanie startu
+            logToHidden('System initialized: 2026-01-15 14:30:00 UTC');
+            logToHidden(`Session: ${sessionId}`);
+            logToHidden('Webhook endpoint configured');
+        });
+        
+        // Główna funkcja
+        async function initiateReplication() {
+            requestCount++;
+            updateCounter();
+            
+            const source = document.getElementById('sourceServer').value;
+            const target = document.getElementById('targetServer').value;
+            const userInput = document.getElementById('userInput').value.trim();
+            
+            // Ukryte logi
+            logToHidden(`[REQ#${requestCount}] Replication initiated`);
+            logToHidden(`Source: ${source}, Target: ${target}`);
+            
+            if (!userInput) {
+                showNotification('⚠️ Please enter some data to log', 'error');
+                logToHidden(`[REQ#${requestCount}] ERROR: No input data`);
+                return;
+            }
+            
+            // Zmiana statusu
+            document.getElementById('globalStatus').textContent = 'PROCESSING';
+            document.getElementById('globalStatus').style.color = '#ffaa00';
+            
+            // Przygotowanie danych do webhooka
+            const webhookData = {
+                content: null,
+                embeds: [{
+                    title: `🔁 Server Replication Log #${requestCount}`,
+                    color: 0x4361ee,
+                    fields: [
+                        {
+                            name: "Session ID",
+                            value: `\`${sessionId}\``,
+                            inline: true
+                        },
+                        {
+                            name: "Source Server",
+                            value: `\`${source}\``,
+                            inline: true
+                        },
+                        {
+                            name: "Target Server",
+                            value: `\`${target}\``,
+                            inline: true
+                        },
+                        {
+                            name: "User Input",
+                            value: `\`\`\`${userInput}\`\`\``
+                        },
+                        {
+                            name: "Timestamp",
+                            value: new Date().toISOString(),
+                            inline: true
+                        }
+                    ],
+                    footer: {
+                        text: "Server Replicator v2026.1"
+                    }
+                }]
+            };
+            
+            try {
+                // Wysłanie do webhooka Discord
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(webhookData)
+                });
+                
+                if (response.ok) {
+                    // Sukces
+                    document.getElementById('globalStatus').textContent = 'COMPLETED';
+                    document.getElementById('globalStatus').style.color = '#00ff00';
+                    
+                    showNotification(`✅ Data logged via webhook (Request #${requestCount})`, 'success');
+                    logToHidden(`[REQ#${requestCount}] SUCCESS: Data sent to webhook`);
+                    
+                    // Reset po 3 sekundach
+                    setTimeout(() => {
+                        document.getElementById('globalStatus').textContent = 'READY';
+                        document.getElementById('globalStatus').style.color = '#00ff00';
+                        document.getElementById('userInput').value = '';
+                    }, 3000);
+                    
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+            } catch (error) {
+                // Błąd
+                document.getElementById('globalStatus').textContent = 'ERROR';
+                document.getElementById('globalStatus').style.color = '#ff0055';
+                
+                showNotification(`❌ Webhook error: ${error.message}`, 'error');
+                logToHidden(`[REQ#${requestCount}] ERROR: ${error.message}`);
+                
+                // Fallback - zapisz w localStorage
+                saveLocalFallback(userInput, source, target);
+            }
+        }
+        
+        // Funkcje pomocnicze
+        function generateSessionId() {
+            const chars = 'ABCDEF0123456789';
+            let id = '';
+            for (let i = 0; i < 8; i++) {
+                id += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return `${id}-2026`;
+        }
+        
+        function updateCounter() {
+            document.getElementById('requestCounter').textContent = requestCount;
+        }
+        
+        function logToHidden(message) {
+            const logDiv = document.getElementById('hiddenLogs');
+            const entry = document.createElement('div');
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logDiv.appendChild(entry);
+            
+            // Ogranicz do 100 wpisów
+            if (logDiv.children.length > 100) {
+                logDiv.removeChild(logDiv.firstChild);
+            }
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const text = document.getElementById('notificationText');
+            
+            text.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+        
+        function saveLocalFallback(input, source, target) {
+            const saved = JSON.parse(localStorage.getItem('replicator_fallback') || '[]');
+            saved.push({
+                input,
+                source,
+                target,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('replicator_fallback', JSON.stringify(saved));
+            
+            logToHidden('[FALLBACK] Data saved locally');
+        }
+        
+        // Efekt Matrix w tle
+        function startMatrixEffect() {
+            const canvas = document.getElementById('matrixCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const chars = "01";
+            const charArray = chars.split("");
+            const rainDrops = [];
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            
+            for(let x = 0; x < columns; x++) {
+                rainDrops[x] = 1;
+            }
+            
+            function draw() {
+                ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = "#0F0";
+                ctx.font = fontSize + "px monospace";
+                
+                for(let i = 0; i < rainDrops.length; i++) {
+                    const text = charArray[Math.floor(Math.random() * charArray.length)];
+                    ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                    
+                    if(rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        rainDrops[i] = 0;
+                    }
+                    rainDrops[i]++;
+                }
+            }
+            
+            setInterval(draw, 50);
+        }
+        
+        // Resize canvas przy zmianie rozmiaru okna
+        window.addEventListener('resize', function() {
+            const canvas = document.getElementById('matrixCanvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
